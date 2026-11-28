@@ -25,11 +25,37 @@ body {
   color: var(--text);
   overflow-x: hidden;
   background:
+    radial-gradient(360px 300px at 0% 82%, rgba(255,125,35,.12), transparent 72%),
+    radial-gradient(420px 320px at 100% 18%, rgba(255,153,63,.10), transparent 74%),
     radial-gradient(1000px 500px at 15% -8%, rgba(255,190,120,.15), transparent 60%),
     radial-gradient(900px 500px at 90% 0%, rgba(255,150,90,.10), transparent 60%),
     var(--bg);
   position: relative;
   min-height: 100vh;
+}
+
+.snow-trail-flake{
+  position:fixed;
+  z-index:50;
+  pointer-events:none;
+  color:#fff6e8;
+  line-height:1;
+  text-shadow:0 0 5px rgba(255,190,120,.75);
+  animation:trailFade 1.8s ease-out forwards;
+}
+
+.halloween-trail-particle{
+  position:fixed;
+  z-index:50;
+  pointer-events:none;
+  color:#ff9a32;
+  line-height:1;
+  text-shadow:0 0 7px rgba(255,116,20,.8);
+  animation:trailFade 1.8s ease-out forwards;
+}
+
+@keyframes trailFade{
+  to{opacity:0;transform:translate3d(var(--drift-x),-18px,0) scale(.35)}
 }
 
 body::before,
@@ -158,7 +184,7 @@ main { max-width:1100px; margin:12px auto 40px; padding:0 20px; position:relativ
 
 .episode-card{
   background:rgba(0,0,0,.20);
-  border:1px solid rgba(255,182,56,.30);
+  border:1px solid transparent;
   border-radius:var(--card-radius);
   overflow:hidden; cursor:pointer; position:relative;
   box-shadow:var(--glow-blue-soft);
@@ -166,11 +192,11 @@ main { max-width:1100px; margin:12px auto 40px; padding:0 20px; position:relativ
 }
 .episode-card:hover{
   transform:translateY(-3px);
-  animation:borderBlink var(--blink-duration) ease-in-out var(--blink-episode-count);
-  border-color:var(--c-blue);
-  box-shadow:0 0 8px rgba(178,101,255,.30);
+  animation:none;
+  border-color:transparent;
+  box-shadow:none;
 }
-.episode-card.active{ border-color:var(--c-blue)!important; box-shadow:0 0 10px rgba(178,101,255,.40) }
+.episode-card.active{ border-color:transparent!important; box-shadow:none!important }
 
 @keyframes borderBlink { 0%{border-color:var(--c-blue)} 50%{border-color:var(--c-pink)} 100%{border-color:var(--c-blue)} }
 
@@ -237,4 +263,14 @@ footer{
     font-size: 0.9rem;
     margin-top: 4px;
   }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .snow-trail-flake,
+  .halloween-trail-particle{animation:none!important;display:none}
+}
+body::before,
+body::after,
+main::before{
+  animation:none!important;
 }

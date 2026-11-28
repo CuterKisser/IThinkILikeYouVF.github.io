@@ -290,3 +290,16 @@ footer{
     margin-top: 4px;
   }
 }
+main::before{
+  animation:none!important;
+}
+.episode-card:hover{
+  animation:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+
+.episode-card.active{
+  border-color:transparent!important;
+  box-shadow:none!important;
+}

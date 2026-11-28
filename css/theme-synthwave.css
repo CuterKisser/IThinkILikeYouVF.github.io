@@ -1,0 +1,88 @@
+:root{
+  --bg:#76518f;
+  --text:#fff8f7;
+  --c-blue:#ff8a4c;
+  --c-pink:#ff4fa3;
+  --c-violet:#a66bff;
+  --glow-blue-soft:0 0 8px rgba(255,138,76,.16);
+  --line-soft:rgba(255,240,245,.2);
+  --shadow:0 8px 22px rgba(39,17,55,.22);
+  --card-radius:8px;
+}
+
+body{
+  background:
+    radial-gradient(ellipse 100% 50% at 50% 110%,rgba(255,150,130,.42),transparent 75%),
+    radial-gradient(ellipse 65% 44% at 12% 0%,rgba(255,180,130,.42),transparent 76%),
+    radial-gradient(ellipse 62% 45% at 100% 8%,rgba(211,153,255,.38),transparent 76%),
+    linear-gradient(145deg,#a978a1 0%,#775a9c 48%,#6a6ca4 100%),
+    var(--bg);
+}
+
+.brand h1{
+  background:linear-gradient(90deg,#ff8a4c,#ff4fa3,#b66cff,#ff8a4c);
+  background-size:200% 100%;
+  background-position:0 50%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  animation:synthwaveTitleFlow 8s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 6px rgba(255,79,163,.35));
+}
+
+@keyframes synthwaveTitleFlow{
+  from{background-position:0 50%}
+  to{background-position:100% 50%}
+}
+
+nav a::after{
+  background:linear-gradient(90deg,#ff8a4c,#ff4fa3);
+  box-shadow:0 0 9px rgba(255,79,163,.45);
+}
+
+.season{
+  border-color:rgba(255,125,190,.28);
+  background:rgba(18,9,39,.36);
+}
+
+.episode-card{
+  border-color:transparent!important;
+  background:rgba(47,26,70,.16);
+  box-shadow:none!important;
+  overflow:hidden;
+}
+
+.episode-img{
+  transition:transform .45s ease,filter .45s ease;
+}
+
+.episode-card:hover,
+.episode-card:focus-visible{
+  transform:none;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+
+.episode-card:hover .episode-img,
+.episode-card:focus-visible .episode-img{
+  transform:scale(1.045);
+  filter:saturate(1.12) brightness(1.04);
+}
+
+.episode-card.active{
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+
+.ep-btn:hover,
+.ep-btn:focus-visible{
+  border-color:var(--c-pink);
+  color:var(--c-pink);
+  box-shadow:0 0 10px rgba(255,79,163,.45);
+}
+
+@media (prefers-reduced-motion:reduce){
+  .brand h1{animation:none!important;background-position:50% 50%}
+  .episode-img{transition:none!important}
+}

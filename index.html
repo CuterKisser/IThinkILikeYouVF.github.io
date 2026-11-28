@@ -56,7 +56,21 @@
   <link rel="stylesheet" href="css/base.css" />
 
   <!-- Thème -->
-  <link rel="stylesheet" href="css/theme-halloween.css" />
+  <link id="seasonal-theme" rel="stylesheet" href="css/theme-neon.css" />
+  <script>
+    (() => {
+      const now = new Date();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      let theme = 'theme-neon.css';
+      if (month === 12) theme = 'theme-noel2.css';
+      else if (month === 10) theme = 'theme-halloween.css';
+      else if (month === 2) theme = 'theme-valentin.css';
+      else if (month >= 6 && month <= 8) theme = 'theme-synthwave.css';
+      document.documentElement.dataset.theme = theme.replace('theme-', '').replace('.css', '');
+      document.getElementById('seasonal-theme').href = `css/${theme}`;
+    })();
+  </script>
   <style>
     #viewer img { display: block; }
     #viewer img.polaroid { margin-bottom: 24px; }
@@ -95,6 +109,108 @@
   <footer><small>© 2025–2026 I Think I Like You VF — CuterKisser. Tous droits réservés.</small></footer>
 
   <script src="episodeshd.js"></script>
+
+  <script>
+    (() => {
+      const title = document.querySelector('.brand h1');
+      if (title && !title.dataset.garlandReady) {
+        title.dataset.garlandReady = 'true';
+        const text = title.textContent;
+        const isValentineTheme = document.documentElement.dataset.theme === 'valentin';
+        const colors = isValentineTheme ? ['#ff315d', '#ff6fa5', '#ff9ec5', '#c94b86', '#b84dff'] : ['#ff5362', '#fff07f', '#2feeae', '#ff8a3d', '#6ee7ff', '#d88cff'];
+        title.replaceChildren(...Array.from(text, (character, index) => {
+          const letter = document.createElement('span');
+          letter.className = 'garland-letter';
+          letter.style.setProperty('--letter-delay', `${text.length > 1 ? index / (text.length - 1) * 4.85 : 0}s`);
+          letter.style.setProperty('--letter-color', colors[Math.floor(Math.random() * colors.length)]);
+          letter.textContent = character === ' ' ? '\u00a0' : character;
+          return letter;
+        }));
+        if (document.documentElement.dataset.theme === 'neon') {
+          title.dataset.glitch = text;
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            title.classList.add('neon-ready');
+          } else {
+            title.classList.add('neon-starting');
+            window.setTimeout(() => {
+              title.classList.remove('neon-starting');
+              title.classList.add('neon-ready');
+              const glitchTitle = () => {
+                title.classList.remove('neon-ready');
+                title.classList.add('neon-glitch');
+                window.setTimeout(() => {
+                  title.classList.remove('neon-glitch');
+                  title.classList.add('neon-ready');
+                  window.setTimeout(glitchTitle, 10000 + Math.random() * 5000);
+                }, 650);
+              };
+              window.setTimeout(glitchTitle, 10000 + Math.random() * 5000);
+            }, 1250);
+          }
+        }
+        const letters = Array.from(title.querySelectorAll('.garland-letter')).filter(letter => letter.textContent.trim());
+        title.classList.add('garland-starting');
+        window.setTimeout(() => {
+          title.classList.remove('garland-starting');
+          title.classList.add('garland-ready');
+        }, 5650);
+        const flashNextLetter = () => {
+          if (document.documentElement.dataset.theme !== 'valentin' && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.body.classList.contains('no-snow') && letters.length) {
+            const shuffled = [...letters].sort(() => Math.random() - 0.5);
+            const selected = shuffled.slice(0, Math.min(1 + Math.floor(Math.random() * 4), letters.length));
+            selected.forEach((letter, index) => {
+              let nextColor = colors[Math.floor(Math.random() * colors.length)];
+              while (nextColor === letter.style.getPropertyValue('--letter-color')) nextColor = colors[Math.floor(Math.random() * colors.length)];
+              letter.style.setProperty('--flash-color', nextColor);
+              letter.style.setProperty('--flash-dark-color', `color-mix(in srgb, ${nextColor} 72%, #111 28%)`);
+              const offDuration = 2000 + Math.random() * 1000;
+              window.setTimeout(() => {
+                letter.classList.add('garland-off');
+                window.setTimeout(() => {
+                  letter.classList.remove('garland-off');
+                  const blinkDuration = 0.5 + Math.random() * 0.5;
+                  letter.style.setProperty('--blink-duration', `${blinkDuration}s`);
+                  letter.style.setProperty('--blink-steps', Math.round(blinkDuration * 10));
+                  letter.classList.add('garland-flash');
+                  letter.addEventListener('animationend', () => {
+                    letter.classList.remove('garland-flash');
+                    letter.style.setProperty('--letter-color', nextColor);
+                  }, { once: true });
+                }, offDuration);
+              }, index * (500 + Math.random() * 1000));
+            });
+          }
+          window.setTimeout(flashNextLetter, 3000);
+        };
+        window.setTimeout(flashNextLetter, 5650 + 3000 + Math.random() * 5000);
+      }
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let lastFlake = 0;
+        document.addEventListener('pointermove', event => {
+          if (document.body.classList.contains('no-snow')) return;
+          if (document.documentElement.dataset.theme === 'neon') return;
+          if (document.documentElement.dataset.theme === 'synthwave') return;
+          const now = performance.now();
+          if (now - lastFlake < 85) return;
+          lastFlake = now;
+          const particle = document.createElement('span');
+          const isHalloween = document.documentElement.dataset.theme === 'halloween';
+          const isValentine = document.documentElement.dataset.theme === 'valentin';
+          const isStandard = document.documentElement.dataset.theme === 'neon';
+          particle.className = isHalloween ? 'halloween-trail-particle' : isValentine ? 'valentine-trail-particle' : isStandard ? 'neon-trail-particle' : 'snow-trail-flake';
+          const valentineHearts = ['❤'];
+          particle.textContent = isHalloween ? Math.random() < 0.18 ? '🎃' : '●' : isValentine ? Math.random() < 0.3 ? valentineHearts[Math.floor(Math.random() * valentineHearts.length)] : '●' : isStandard ? Math.random() < 0.55 ? '✦' : '●' : Math.random() < 0.5 ? '❄' : '✦';
+          if (isStandard) particle.style.setProperty('--particle-color', Math.random() < 0.5 ? '#38f3ff' : '#ff65f7');
+          particle.style.left = `${event.clientX}px`;
+          particle.style.top = `${event.clientY}px`;
+          particle.style.fontSize = isHalloween || isValentine ? `${14 + Math.random() * 10}px` : `${11 + Math.random() * 8}px`;
+          particle.style.setProperty('--drift-x', `${Math.round(Math.random() * 24 - 12)}px`);
+          document.body.append(particle);
+          particle.addEventListener('animationend', () => particle.remove(), { once: true });
+        }, { passive: true });
+      }
+    })();
+  </script>
 
   <script>
     const headerEl=document.querySelector('header');
